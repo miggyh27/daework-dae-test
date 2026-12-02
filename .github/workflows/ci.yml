@@ -1,0 +1,11 @@
+name: ci
+on: [pull_request, push]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the greeting
+        run: |
+          test -f greeting.txt || exit 0
+          grep -q "^hello$" greeting.txt || { echo "greeting.txt must say hello, found: $(cat greeting.txt)"; exit 1; }

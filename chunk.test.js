@@ -1,7 +1,7 @@
 'use strict';
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const chunk = require('./chunk');
+const { chunk } = require('./chunk');
 
 test('keeps a shorter final chunk without mutating the input', () => {
   const input = [1, 2, 3, 4, 5];

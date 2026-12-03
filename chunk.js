@@ -13,4 +13,4 @@ function chunk(array, size) {
   return chunks;
 }
 
-module.exports = chunk;
+module.exports = { chunk };

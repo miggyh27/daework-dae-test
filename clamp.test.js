@@ -14,3 +14,7 @@ test('preserves values within and at the bounds', () => {
   assert.equal(clamp(0, 0, 10), 0);
   assert.equal(clamp(10, 0, 10), 10);
 });
+
+test('rejects reversed bounds', () => {
+  assert.throws(() => clamp(5, 10, 0), RangeError);
+});

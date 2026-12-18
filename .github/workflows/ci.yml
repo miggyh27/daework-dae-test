@@ -9,3 +9,8 @@ jobs:
         run: |
           test -f greeting.txt || exit 0
           grep -q "^hello$" greeting.txt || { echo "greeting.txt must say hello, found: $(cat greeting.txt)"; exit 1; }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Test slugify
+        run: node --test slugify.test.js

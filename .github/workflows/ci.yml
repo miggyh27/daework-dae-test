@@ -9,3 +9,5 @@ jobs:
         run: |
           test -f greeting.txt || exit 0
           grep -q "^hello$" greeting.txt || { echo "greeting.txt must say hello, found: $(cat greeting.txt)"; exit 1; }
+      - name: Test truncate helper
+        run: node --test truncate.test.js
